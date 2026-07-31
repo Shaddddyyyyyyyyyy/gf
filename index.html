@@ -320,3 +320,159 @@ footer{
 
 <footer class="fade">
   I loveeeeeeeeeeee youuuuuuuu so so muchhhhhhhhhh merooooooooo pyaroooooooo girlfieeeeeeee my wifeyyyyyyyyyyyyyyyyyy my budiiiiiiiiiiiiiiiiiiiiiiiiiiii😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+</footer>
+
+<script>
+// Mobile-Friendly Auto Music Play on First Tap/Click
+let musicStarted = false;
+function playMusic() {
+  if (!musicStarted) {
+    const audio = document.getElementById('bgMusic');
+    if (audio) {
+      audio.play().then(() => {
+        musicStarted = true;
+      }).catch(e => console.log("Audio play blocked by browser."));
+    }
+  }
+}
+
+document.addEventListener('click', playMusic);
+document.addEventListener('touchstart', playMusic);
+
+// Floating Background Hearts
+for(let i=0; i<30; i++){
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 6) + "s";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+}
+
+// Fade-in Scroll Observer
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".fade").forEach(el => {
+  observer.observe(el);
+});
+
+// Scroll to photos on button click
+document.getElementById('startBtn').addEventListener('click', function() {
+  document.getElementById('photos').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Polaroid Click Modal Logic
+const modal = document.getElementById('photoModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+const closeModalBtn = document.getElementById('closeModal');
+
+document.querySelectorAll('.polaroid').forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.getAttribute('data-title') || "Sweet Memory";
+    const message = card.getAttribute('data-message') || "I love you!";
+    
+    modalTitle.textContent = title;
+    modalText.textContent = message;
+    modal.classList.add('active');
+  });
+});
+
+closeModalBtn.addEventListener('click', () => {
+  modal.classList.remove('active');
+});
+
+modal.addEventListener('click', (e) => {
+  if(e.target === modal) {
+    modal.classList.remove('active');
+  }
+});
+
+// Canvas: "I Love You" Heart Formation
+const canvas = document.getElementById('loveCanvas');
+const ctx = canvas.getContext('2d');
+
+let textParticles = [];
+const particleCount = 100;
+let pulseAngle = 0;
+
+function heartMath(t) {
+  const x = 16 * Math.pow(Math.sin(t), 3);
+  const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+  return { x, y };
+}
+
+class TextHeartParticle {
+  constructor(index) {
+    this.index = index;
+    this.text = "I Love You";
+    this.reset();
+  }
+
+  reset() {
+    this.t = (this.index / particleCount) * Math.PI * 2;
+    this.speed = 0.003 + Math.random() * 0.002;
+    this.fontSize = Math.floor(10 + Math.random() * 5);
+    this.alpha = 0.4 + Math.random() * 0.6;
+    
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 150 + Math.random() * 80;
+    this.x = canvas.width / 2 + Math.cos(angle) * dist;
+    this.y = canvas.height / 2 + Math.sin(angle) * dist;
+  }
+
+  update(scaleMultiplier) {
+    this.t += this.speed;
+    const pos = heartMath(this.t);
+    const scale = 10 * scaleMultiplier;
+
+    const targetX = canvas.width / 2 + pos.x * scale;
+    const targetY = canvas.height / 2 + pos.y * scale;
+
+    this.x += (targetX - this.x) * 0.05;
+    this.y += (targetY - this.y) * 0.05;
+  }
+
+  draw() {
+    ctx.save();
+    ctx.font = `bold ${this.fontSize}px 'Caveat', cursive`;
+    ctx.fillStyle = `rgba(255, 60, 130, ${this.alpha})`;
+    ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(255, 77, 136, 0.6)';
+    ctx.shadowBlur = 6;
+    ctx.fillText(this.text, this.x, this.y);
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < particleCount; i++) {
+  textParticles.push(new TextHeartParticle(i));
+}
+
+function animateHeart() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  pulseAngle += 0.03;
+  const scaleMultiplier = 1 + Math.sin(pulseAngle) * 0.06;
+
+  textParticles.forEach(p => {
+    p.update(scaleMultiplier);
+    p.draw();
+  });
+
+  requestAnimationFrame(animateHeart);
+}
+
+animateHeart();
+</script>
+
+</body>
+</html>
