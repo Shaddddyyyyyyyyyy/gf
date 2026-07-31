@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ffd6e8,#ffeef6,#fff);
+  overflow-x:hidden;
+  color:#444;
+}
+
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+h1{
+  font-size: clamp(40px, 8vw, 65px);
+  font-family:Caveat,cursive;
+  color:#ff4d88;
+  line-height: 1.2;
+}
+
+.subtitle{
+  font-size: clamp(16px, 4vw, 22px);
+  margin-top:10px;
+}
+
+button{
+  margin-top:30px;
+  padding:15px 35px;
+  border:none;
+  border-radius:50px;
+  background:#ff5d8f;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow: 0 10px 20px rgba(255, 93, 143, 0.3);
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#ff2f71;
+}
+
+section{
+  padding:50px 5%;
+}
+
+.section-title{
+  text-align:center;
+  font-size: clamp(32px, 6vw, 42px);
+  margin-bottom:30px;
+  font-family:Caveat,cursive;
+  color:#ff4d88;
+}
+
+.gallery{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+
+.polaroid{
+  background:white;
+  padding:12px 12px 35px;
+  width: min(280px, 100%);
+  box-shadow:0 15px 30px rgba(0,0,0,.15);
+  transform:rotate(-3deg);
+  transition:.4s;
+  border-radius:8px;
+  cursor: pointer;
+}
+
+.polaroid:nth-child(even){
+  transform:rotate(3deg);
+}
+
+.polaroid:hover{
+  transform:scale(1.05) rotate(0deg);
+}
+
+.polaroid img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+.caption{
+  text-align:center;
+  margin-top:12px;
+  font-family:Caveat,cursive;
+  font-size:26px;
+  color:#555;
+}
+
+/* Modal Popup Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background:#F8C8DC ;
+  padding: 25px 20px;
+  border-radius: 20px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  transform: scale(0.8);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1);
+}
+
+.modal-title {
+  font-family: Caveat, cursive;
+  font-size: clamp(28px, 6vw, 36px);
+  color: #ff4d88;
+  margin-bottom: 12px;
+}
+
+.modal-text {
+  font-size: clamp(15px, 4vw, 18px);
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 20px;
+  word-break: break-word;
+}
+
+.close-btn {
+  margin-top: 0;
+  padding: 10px 25px;
+  font-size: 16px;
+}
+
+/* Canvas Styles */
+.love-heart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+#loveCanvas {
+  background: transparent;
+  max-width: 100%;
+  height: auto;
+}
+
+.love-letter{
+  background:white;
+  max-width:900px;
+  margin:auto;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+  font-size: clamp(16px, 4vw, 20px);
+  line-height:1.8;
+  word-break: break-word;
+}
+
+footer{
+  padding:40px 20px;
+  text-align:center;
+  font-size: clamp(14px, 3.5vw, 18px);
+  word-break: break-word;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 8s linear infinite;
+  opacity:.7;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+  <h1>Happy Girlfriend's Day My Puntuuuuuuuu ❤️</h1>
+  <p class="subtitle">To the most beautiful girl in my world 🌸</p>
+  <button id="startBtn">Our Memories 💕</button>
+</header>
+
+<section id="photos" class="fade">
+  <h2 class="section-title">Our Little Memories 📸</h2>
+  <div class="gallery">
+    
+    <div class="polaroid" data-title="My Sunshine ☀️" data-message="You are my sunshine you are my darling babyyy jiii keep shining and keep giving light to my dark world puntuuuu 💕">
+      <img src="1.jpg" alt="Memory 1">
+      <div class="caption">My Sunshine ☀️</div>
+    </div>
+
+    <div class="polaroid" data-title="Forever Us ❤️" data-message="9th july,2025 you became my forerver beboooo its us against the world lets show the world that true love never failsss😘😘😘😘">
+      <img src="2.jpg" alt="Memory 2">
+      <div class="caption">Forever Us ❤️</div>
+    </div>
+
+    <div class="polaroid" data-title="First ring💍" data-message="first ring i ever gave to anyone beboooo im glad it was my puntuuuuuuu 🥰">
+      <img src="3.jpg" alt="Memory 3">
+      <div class="caption">First ring 💍</div>
+    </div>
+
+    <div class="polaroid" data-title="My Safe Place 💖" data-message="Being in your arms is where I feel most at home. I love you so much, my Puntu ❤️">
+      <img src="4.jpg" alt="Memory 4">
+      <div class="caption">My Safe Place 💖</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Polaroid Message Modal -->
+<div class="modal-overlay" id="photoModal">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modalTitle">Memory Title</h3>
+    <p class="modal-text" id="modalText">Special note goes here...</p>
+    <button class="close-btn" id="closeModal">Close 💕</button>
+  </div>
+</div>
+
+<section id="love-heart" class="fade">
+  <h2 class="section-title">❤️ A Heart Full of Love ❤️</h2>
+  <div class="love-heart-container">
+    <canvas id="loveCanvas" width="500" height="450"></canvas>
+  </div>
+</section>
+
+<section class="fade">
+  <h2 class="section-title">A Letter For You 💌</h2>
+  <div class="love-letter">
+    Dear puntuuu mero nakalii 😘😘,<br><br>
+    Happy Girlfriend's Day Bebooooo❤️<br><br>
+    Every day with you is a day closer to our marriage<br><br>
+    Thank you for your endless love, your kindness, your smile, and for always making my life brighter.<br><br>
+    samaye le jata puraye pani i will always be with my babyy no matter what i don't care what this world says cause my world is myu babyy forever 😘😘<br><br>
+    You are my happiness, my peace, my safe place and my favorite person bebooo who i don't wanna loose 🥹🥹<br><br>
+    I love you more than words could ever describe mero pyaro girlfiee mero puntuuu mero budiiiiiiii 😘😘😘😘😘😘😘😘❤️❤️❤️❤️❤️❤️❤️ <br><br>
+    Forever yours Kaluwa,kaley❤️
+  </div>
+</section>
+
+<footer class="fade">
+  I loveeeeeeeeeeee youuuuuuuu so so muchhhhhhhhhh merooooooooo pyaroooooooo girlfieeeeeeee my wifeyyyyyyyyyyyyyyyyyy my budiiiiiiiiiiiiiiiiiiiiiiiiiiii😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘😘❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
