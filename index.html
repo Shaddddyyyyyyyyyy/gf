@@ -278,8 +278,8 @@ footer{
 </head>
 <body>
 
-<audio id="bgMusic" loop preload="auto">
-  <source src="your-song.mp3" type="audio/mpeg">
+<audio id="bgMusic" loop preload="auto" autoplay>
+  <source src="perfect.mp3" type="audio/mpeg">
 </audio>
 
 <header>
@@ -341,7 +341,7 @@ footer{
     samaye le jata puraye pani i will always be with my babyy no matter what i don't care what this world says cause my world is myu babyy forever 😘😘<br><br>
     You are my happiness, my peace, my safe place and my favorite person bebooo who i don't wanna loose 🥹🥹<br><br>
     I love you more than words could ever describe mero pyaro girlfiee mero puntuuu mero budiiiiiiii 😘😘😘😘😘😘😘😘❤️❤️❤️❤️❤️❤️❤️ <br><br>
-    Forever yours Kaluwa,kaley❤️
+    Forever yours Kaluwa,kaley ❤️
   </div>
 </section>
 
@@ -350,27 +350,38 @@ footer{
 </footer>
 
 <script>
-// Mobile-Friendly Auto Music Play on First Tap/Click
+// Universal Auto-Play Strategy (Launch + Any First Interaction)
 let musicStarted = false;
-function playMusic() {
+
+function startMusic() {
   if (!musicStarted) {
     const audio = document.getElementById('bgMusic');
     if (audio) {
       audio.play().then(() => {
         musicStarted = true;
-      }).catch(e => console.log("Audio play blocked by browser."));
+        ['click', 'touchstart', 'scroll', 'touchmove', 'keydown', 'wheel'].forEach(evt => {
+          window.removeEventListener(evt, startMusic);
+        });
+      }).catch(e => {
+        // Autoplay restricted by browser until user gesture occurs
+      });
     }
   }
 }
 
-document.addEventListener('click', playMusic);
-document.addEventListener('touchstart', playMusic);
+// Attempt immediate playback on load
+window.addEventListener('load', startMusic);
+
+// Listeners for any initial user interaction
+['click', 'touchstart', 'scroll', 'touchmove', 'keydown', 'wheel'].forEach(evt => {
+  window.addEventListener(evt, startMusic, { passive: true });
+});
 
 // Floating Background Hearts
 for(let i=0; i<30; i++){
   let heart = document.createElement("div");
   heart.className = "heart";
-  heart.innerHTML = "💖";
+  heart.innerHTML = "❤️";
   heart.style.left = Math.random() * 100 + "vw";
   heart.style.animationDuration = (4 + Math.random() * 6) + "s";
   heart.style.fontSize = (15 + Math.random() * 20) + "px";
@@ -393,7 +404,7 @@ document.querySelectorAll(".fade").forEach(el => {
 
 // Rose Petals Effect Function
 function triggerPetals() {
-  const petalCount = 45; // Number of falling petals
+  const petalCount = 45; 
   for (let i = 0; i < petalCount; i++) {
     setTimeout(() => {
       const petal = document.createElement('div');
@@ -404,15 +415,14 @@ function triggerPetals() {
       petal.style.height = (16 + Math.random() * 10) + 'px';
       document.body.appendChild(petal);
 
-      // Remove element after animation completes
       setTimeout(() => {
         petal.remove();
       }, 6000);
-    }, i * 80); // Stagger the drop timing
+    }, i * 80); 
   }
 }
 
-// Scroll to photos and trigger red petals on button click
+// Scroll to photos and trigger red petals on main button click
 document.getElementById('startBtn').addEventListener('click', function() {
   triggerPetals();
   document.getElementById('photos').scrollIntoView({ behavior: 'smooth' });
@@ -426,7 +436,6 @@ const closeModalBtn = document.getElementById('closeModal');
 
 document.querySelectorAll('.polaroid').forEach(card => {
   card.addEventListener('click', () => {
-    // Trigger petals on Polaroid click
     triggerPetals();
 
     const title = card.getAttribute('data-title') || "Sweet Memory";
@@ -448,7 +457,7 @@ modal.addEventListener('click', (e) => {
   }
 });
 
-// Canvas: "I Love You" Heart Formation
+// Canvas: "I Love You" Heart Formation with "Lajuu" in the middle
 const canvas = document.getElementById('loveCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -509,6 +518,19 @@ for (let i = 0; i < particleCount; i++) {
   textParticles.push(new TextHeartParticle(i));
 }
 
+function drawCenterText(scaleMultiplier) {
+  ctx.save();
+  const fontSize = Math.floor(48 * scaleMultiplier);
+  ctx.font = `bold ${fontSize}px 'Caveat', cursive`;
+  ctx.fillStyle = '#ff2f71';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(255, 47, 113, 0.8)';
+  ctx.shadowBlur = 15;
+  ctx.fillText('Lajuu', canvas.width / 2, canvas.height / 2);
+  ctx.restore();
+}
+
 function animateHeart() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -519,6 +541,8 @@ function animateHeart() {
     p.update(scaleMultiplier);
     p.draw();
   });
+
+  drawCenterText(scaleMultiplier);
 
   requestAnimationFrame(animateHeart);
 }
