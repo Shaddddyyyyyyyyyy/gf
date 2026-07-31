@@ -247,6 +247,33 @@ footer{
   opacity:1;
   transform:none;
 }
+
+/* Red Rose Petal Styles */
+.petal {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  z-index: 9999;
+  width: 15px;
+  height: 20px;
+  background: radial-gradient(circle at 30% 30%, #ff4d6d, #b7094c);
+  border-radius: 15px 0px 15px 0px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    top: -10%;
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    top: 105vh;
+    transform: translateX(120px) rotate(720deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -364,12 +391,34 @@ document.querySelectorAll(".fade").forEach(el => {
   observer.observe(el);
 });
 
-// Scroll to photos on button click
+// Rose Petals Effect Function
+function triggerPetals() {
+  const petalCount = 45; // Number of falling petals
+  for (let i = 0; i < petalCount; i++) {
+    setTimeout(() => {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (3 + Math.random() * 3) + 's';
+      petal.style.width = (12 + Math.random() * 8) + 'px';
+      petal.style.height = (16 + Math.random() * 10) + 'px';
+      document.body.appendChild(petal);
+
+      // Remove element after animation completes
+      setTimeout(() => {
+        petal.remove();
+      }, 6000);
+    }, i * 80); // Stagger the drop timing
+  }
+}
+
+// Scroll to photos and trigger red petals on button click
 document.getElementById('startBtn').addEventListener('click', function() {
+  triggerPetals();
   document.getElementById('photos').scrollIntoView({ behavior: 'smooth' });
 });
 
-// Polaroid Click Modal Logic
+// Polaroid Click Modal Logic + Petal Trigger
 const modal = document.getElementById('photoModal');
 const modalTitle = document.getElementById('modalTitle');
 const modalText = document.getElementById('modalText');
@@ -377,6 +426,9 @@ const closeModalBtn = document.getElementById('closeModal');
 
 document.querySelectorAll('.polaroid').forEach(card => {
   card.addEventListener('click', () => {
+    // Trigger petals on Polaroid click
+    triggerPetals();
+
     const title = card.getAttribute('data-title') || "Sweet Memory";
     const message = card.getAttribute('data-message') || "I love you!";
     
